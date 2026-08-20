@@ -19,6 +19,26 @@ const projects = [
     stack: ['Node.js', 'Express.js', 'Solidity', 'Ethereum Sepolia Testnet'],
     demo: 'https://blockchain-voting-tauy.onrender.com/homepage.html',
     repo: 'https://github.com/lesley-ayemi/blockchain-voting'
+  },
+  {
+    ext: '.php',
+    kind: 'keyword',
+    name: 'custodia',
+    title: 'Custodia — Prison Management System',
+    desc: 'Custody and welfare management system for a correctional facility, covering admissions, housing, sentences, court cases, medical care, visits, movements and releases, with an audit trail of every action taken in it.',
+    stack: ['Laravel 13', 'Vue 3 + TypeScript', 'PostgreSQL', 'Tailwind CSS', 'Docker'],
+    demo: 'https://custodia-rsvq.onrender.com',
+    repo: 'https://github.com/lesley-ayemi/custodia'
+  },
+  {
+    ext: '.vue',
+    kind: 'function',
+    name: 'event-networking',
+    title: 'Event Networking — Event Management System',
+    desc: 'Event management platform that matches attendees by how they actually like to talk to people, shows the reasons behind every match, and lets them message before the event over real-time chat, with a full moderation and admin toolset.',
+    stack: ['Laravel 13', 'Vue 3', 'Laravel Reverb (WebSockets)', 'MySQL', 'Tailwind CSS'],
+    demo: '',
+    repo: 'https://github.com/lesley-ayemi/event-networking-system'
   }
 ]
 
