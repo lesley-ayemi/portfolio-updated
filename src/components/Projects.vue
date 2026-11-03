@@ -37,7 +37,7 @@ const projects = [
     title: 'Event Networking — Event Management System',
     desc: 'Event management platform that matches attendees by how they actually like to talk to people, shows the reasons behind every match, and lets them message before the event over real-time chat, with a full moderation and admin toolset.',
     stack: ['Laravel 13', 'Vue 3', 'Laravel Reverb (WebSockets)', 'MySQL', 'Tailwind CSS'],
-    demo: '',
+    demo: 'https://event-networking-app.onrender.com',
     repo: 'https://github.com/lesley-ayemi/event-networking-system'
   }
 ]
