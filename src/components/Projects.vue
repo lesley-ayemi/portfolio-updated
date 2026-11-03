@@ -99,8 +99,14 @@ const hostname = (url) => {
 <style scoped>
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: 1fr;
   gap: 20px;
+}
+
+/* Two per row rather than auto-fit, so an even number of
+   projects never leaves the last card stranded on its own row. */
+@media (min-width: 720px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 .file-card {
