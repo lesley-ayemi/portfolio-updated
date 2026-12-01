@@ -7,12 +7,14 @@ const expanded = ref(false)
 const roles = [
   {
     hash: 'a3f9c1e',
-    role: 'AI / Machine Learning Product Contributor',
+    role: 'Full-Stack Code Reviewer, AI Training (Contract)',
     company: 'Alignerr',
     period: 'Nov 2025 — Present',
     points: [
-      'Annotate real-world programming tasks in live Code Bench environments for AI model alignment.',
-      'Contribute to Code Reinforcement Learning (Code RL) and Greenfield Vibe coding annotation projects across multiple AI models.'
+      'Build greenfield PHP, React and Vue.js projects from scratch with AI coding agents, then judge whether the code is correct, efficient and structured the way an experienced developer would build it.',
+      'Pick real GitHub repositories with open bugs and failing features, have the model fix them, and verify whether each fix actually works or just looks right.',
+      "Check the model's SQL and MongoDB queries for whether they were needed, correct and efficient.",
+      'Write detailed evaluations and ratings of model responses, explaining what was good, what was poor and why, which feed the reinforcement learning (RLHF) used to train the models.'
     ]
   },
   {
@@ -39,14 +41,14 @@ const roles = [
   },
   {
     hash: 'c58d2f6',
-    role: 'Software Development & IT Support Intern',
+    role: 'IT & Systems Developer',
     company: 'Bluebow Research Consultancy',
     period: 'Nov 2024 — Aug 2025',
     points: [
-      'Integrated 5+ third-party APIs, reducing development effort by 20%.',
-      'Shipped features that lifted app engagement by 25% and improved load speed/responsiveness by 15%.',
-      'Resolved 20+ support tickets weekly across Windows, macOS, VPN, printer, and account-access issues, managing endpoint enrolment via Microsoft Intune, Jamf, and Apple Business Manager.',
-      'Authored 10+ technical docs, cutting developer onboarding time by 30%.'
+      'Resolved 20+ support tickets a week across Windows, macOS, VPN, printer and account-access issues.',
+      'Enrolled and managed staff devices with Microsoft Intune, Jamf and Apple Business Manager.',
+      'Built Agropadi, an agritech web platform, integrating 5+ third-party APIs for authentication, analytics and external services.',
+      'Wrote 10+ technical and user guides, cutting developer onboarding time by 30%.'
     ]
   },
   {

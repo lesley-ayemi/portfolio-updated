@@ -16,10 +16,10 @@ const githubUsername = 'lesley-ayemi'
           <span class="last">ayemi</span>
         </h1>
 
-        <p class="role">IT Support & Software Engineer</p>
-        <p class="credential">BSc Information Technology Graduate</p>
+        <p class="role">Full-Stack Software Engineer</p>
+        <p class="credential">Building production software since 2020 · First-Class BSc Information Technology</p>
         <p class="lede">
-          Building robust web software. Specializing in Vue, Node.js, and pragmatic system design.
+          Building robust web software across fintech, healthcare logistics and AI training. PHP/Laravel, Python, Vue/React, and AI code review.
         </p>
 
         <div class="hero-actions">
@@ -53,7 +53,7 @@ const githubUsername = 'lesley-ayemi'
   <span class="kw">return</span> (
     <span class="tag">&lt;Engineer</span>
       <span class="attr">name</span>=<span class="str">"lesley ayemi"</span>
-      <span class="attr">focus</span>=<span class="str">"Vue, Node, systems design"</span>
+      <span class="attr">focus</span>=<span class="str">"Laravel, Python, Vue/React, AI code review"</span>
       <span class="attr">languages</span>={[<span class="str">'JavaScript'</span>, <span class="str">'TypeScript'</span>, <span class="str">'Python'</span>,<span class="str">'PHP'</span>]}
       <span class="attr">status</span>={status}
     <span class="tag">/&gt;</span>

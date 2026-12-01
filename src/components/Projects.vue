@@ -1,6 +1,28 @@
 <script setup>
 const projects = [
   {
+    ext: '.py',
+    kind: 'function',
+    name: 'caseiq',
+    title: 'CaseIQ — AI-Assisted Legal Case Assessment (B2B)',
+    desc: 'AI workflow for solicitors handling contract disputes: case intake, document upload, fact extraction with source quotes, legal retrieval over 57 statutory provisions and a human review queue. Every extracted quote is checked word for word against its source and every cited statute is verified, so the model cannot invent evidence.',
+    stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Claude API', 'BM25 retrieval', 'Playwright'],
+    demo: '',
+    repo: 'https://github.com/lesley-ayemi/ai-assisted-case-assessment',
+    status: 'in development'
+  },
+  {
+    ext: '.ts',
+    kind: 'keyword',
+    name: 'phone-number-manager',
+    title: 'Phone Number Manager',
+    desc: 'Shows people which accounts they would lose if they lost their phone number. The working prototype covers 20 UK services with a personalised action plan, built on a privacy-first model that never claims to have verified an account it has not checked.',
+    stack: ['TypeScript', 'Mobile-first PWA'],
+    demo: '',
+    repo: '',
+    status: 'in development'
+  },
+  {
     ext: '.tsx',
     kind: 'keyword',
     name: 'note-taking-system',
@@ -90,6 +112,7 @@ const hostname = (url) => {
           <div class="file-head">
             <span class="badge">{{ p.ext }}</span>
             <span class="filename">{{ p.name }}{{ p.ext }}</span>
+            <span v-if="p.status" class="status">{{ p.status }}</span>
           </div>
           <h3>{{ p.title }}</h3>
           <p class="desc">{{ p.desc }}</p>
@@ -98,9 +121,9 @@ const hostname = (url) => {
           </div>
           <div class="links">
             <a v-if="p.demo" :href="p.demo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost small">live demo</a>
-            <span v-else class="btn btn-ghost small disabled">live demo soon</span>
+            <span v-else class="btn btn-ghost small disabled">{{ p.status ? 'demo coming' : 'live demo soon' }}</span>
             <a v-if="p.repo" :href="p.repo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost small">source</a>
-            <span v-else class="btn btn-ghost small disabled">source private</span>
+            <span v-else class="btn btn-ghost small disabled">{{ p.status ? 'source coming' : 'source private' }}</span>
           </div>
         </article>
       </div>
@@ -242,6 +265,15 @@ h3,
   background: var(--surface-alt);
   color: var(--accent);
   border: 1px solid var(--border);
+}
+.status {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: var(--accent-2);
+  border: 1px dashed var(--accent-2);
 }
 .filename {
   font-family: var(--font-mono);
