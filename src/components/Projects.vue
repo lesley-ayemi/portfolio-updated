@@ -7,6 +7,7 @@ const projects = [
     title: 'Adaptive Cloud-Based Note-Taking System',
     desc: 'Neurodiverse-centred, cloud-based note-taking platform to improve accessibility and focus for users with ADHD, applying AI summarisation and universal design for learning principles.',
     stack: ['React.js', 'Node.js (AWS Lambda)', 'DynamoDB', 'API Gateway', 'Cognito'],
+    image: '',
     demo: '',
     repo: 'https://github.com/lesley-ayemi/adhd-notetaker-system'
   },
@@ -17,6 +18,7 @@ const projects = [
     title: 'Blockchain E-Voting System',
     desc: 'Secure, transparent e-voting platform using smart contracts to automate voter registration, vote casting, and result tallying.',
     stack: ['Node.js', 'Express.js', 'Solidity', 'Ethereum Sepolia Testnet'],
+    image: '/projects/blockchain-voting.webp',
     demo: 'https://blockchain-voting-tauy.onrender.com/homepage.html',
     repo: 'https://github.com/lesley-ayemi/blockchain-voting'
   },
@@ -27,6 +29,7 @@ const projects = [
     title: 'Custodia — Prison Management System',
     desc: 'Custody and welfare management system for a correctional facility, covering admissions, housing, sentences, court cases, medical care, visits, movements and releases, with an audit trail of every action taken in it.',
     stack: ['Laravel 13', 'Vue 3 + TypeScript', 'PostgreSQL', 'Tailwind CSS', 'Docker'],
+    image: '/projects/custodia.webp',
     demo: 'https://custodia-rsvq.onrender.com',
     repo: 'https://github.com/lesley-ayemi/custodia'
   },
@@ -37,6 +40,7 @@ const projects = [
     title: 'Event Networking — Event Management System',
     desc: 'Event management platform that matches attendees by how they actually like to talk to people, shows the reasons behind every match, and lets them message before the event over real-time chat, with a full moderation and admin toolset.',
     stack: ['Laravel 13', 'Vue 3', 'Laravel Reverb (WebSockets)', 'MySQL', 'Tailwind CSS'],
+    image: '/projects/event-networking.webp',
     demo: 'https://event-networking-app.onrender.com',
     repo: 'https://github.com/lesley-ayemi/event-networking-system'
   }
@@ -69,8 +73,16 @@ const hostname = (url) => {
               <span class="dot dot-green"></span>
               <span class="preview-url">{{ p.demo ? hostname(p.demo) : 'localhost // no live preview' }}</span>
             </div>
-            <div class="preview-body">
-              <span class="preview-watermark">{{ p.ext }}</span>
+            <div class="preview-body" :class="{ 'has-shot': p.image }">
+              <img
+                v-if="p.image"
+                class="shot"
+                :src="p.image"
+                :alt="`Screenshot of ${p.title}`"
+                loading="lazy"
+                decoding="async"
+              >
+              <span v-else class="preview-watermark">{{ p.ext }}</span>
               <span class="preview-tag">{{ p.name }}{{ p.ext }}</span>
             </div>
           </div>
@@ -165,6 +177,22 @@ const hostname = (url) => {
     repeating-linear-gradient(135deg, var(--accent-2) 0, var(--accent-2) 1px, transparent 1px, transparent 18px);
   background-color: var(--surface-alt);
   background-blend-mode: overlay;
+}
+
+/* A real screenshot where one exists; the watermark below is the fallback.
+   The filename chip is only there to give the empty placeholder something to
+   say — the same name sits under the preview, so a screenshot hides it. */
+.preview-body.has-shot { opacity: 1; }
+.preview-body.has-shot .preview-tag { display: none; }
+
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 .preview-watermark {
