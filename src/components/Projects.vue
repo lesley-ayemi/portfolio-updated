@@ -7,7 +7,8 @@ const projects = [
     title: 'CaseIQ — AI-Assisted Legal Case Assessment (B2B)',
     desc: 'AI workflow for solicitors handling contract disputes: case intake, document upload, fact extraction with source quotes, legal retrieval over 57 statutory provisions and a human review queue. Every extracted quote is checked word for word against its source and every cited statute is verified, so the model cannot invent evidence.',
     stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Claude API', 'BM25 retrieval', 'Playwright'],
-    demo: '',
+    image: '/projects/caseiq.webp',
+    demo: 'https://caseiq-snop.onrender.com',
     repo: 'https://github.com/lesley-ayemi/ai-assisted-case-assessment',
     status: 'in development'
   },
