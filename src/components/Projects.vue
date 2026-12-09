@@ -24,6 +24,30 @@ const projects = [
     status: 'in development'
   },
   {
+    ext: '.py',
+    kind: 'keyword',
+    name: 'django-world-geo',
+    title: 'django-world-geo — Countries and ISO 3166-2 Subdivisions for Django',
+    desc: 'Open-source Django package published to PyPI: 249 countries and 5,046 ISO 3166-2 states, provinces and regions as real database models, with dial codes, currencies and chained dropdowns that need no jQuery. Codes are foreign keys rather than free text, so the database rejects unknown ones, and codes ISO withdraws are kept and marked retired so existing records never break.',
+    stack: ['Python', 'Django', 'Django REST Framework', 'PyPI', 'GitHub Actions'],
+    image: '/projects/django-world-geo.webp',
+    demo: 'https://pypi.org/project/django-world-geo/',
+    demoLabel: 'on pypi',
+    repo: 'https://github.com/lesley-ayemi/django-world-geo'
+  },
+  {
+    ext: '.py',
+    kind: 'function',
+    name: 'django-naija-geo',
+    title: 'django-naija-geo — Nigerian States, LGAs and Wards for Django',
+    desc: "Open-source Django package published to PyPI: all 37 Nigerian states, 774 LGAs and 8,809 wards using INEC's official codes, with dependency-free chained dropdowns. General packages list only cities above a population threshold and have no LGA level, which fits Nigerian addresses poorly — this uses the administrative levels people actually use.",
+    stack: ['Python', 'Django', 'PyPI', 'GitHub Actions'],
+    image: '/projects/django-naija-geo.webp',
+    demo: 'https://pypi.org/project/django-naija-geo/',
+    demoLabel: 'on pypi',
+    repo: 'https://github.com/lesley-ayemi/django-naija-geo'
+  },
+  {
     ext: '.tsx',
     kind: 'keyword',
     name: 'note-taking-system',
@@ -121,7 +145,7 @@ const hostname = (url) => {
             <span v-for="s in p.stack" :key="s" class="tag">{{ s }}</span>
           </div>
           <div class="links">
-            <a v-if="p.demo" :href="p.demo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost small">live demo</a>
+            <a v-if="p.demo" :href="p.demo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost small">{{ p.demoLabel || 'live demo' }}</a>
             <span v-else class="btn btn-ghost small disabled">{{ p.status ? 'demo coming' : 'live demo soon' }}</span>
             <a v-if="p.repo" :href="p.repo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost small">source</a>
             <span v-else class="btn btn-ghost small disabled">{{ p.status ? 'source coming' : 'source private' }}</span>
