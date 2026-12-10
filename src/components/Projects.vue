@@ -19,7 +19,8 @@ const projects = [
     title: 'Phone Number Manager',
     desc: 'Shows people which accounts they would lose if they lost their phone number. The working prototype covers 20 UK services with a personalised action plan, built on a privacy-first model that never claims to have verified an account it has not checked.',
     stack: ['TypeScript', 'Mobile-first PWA'],
-    demo: '',
+    image: '/projects/phone-number-manager.webp',
+    demo: 'https://phone-number-manager-ulow.onrender.com',
     repo: '',
     status: 'in development'
   },
