@@ -21,8 +21,7 @@ const projects = [
     stack: ['TypeScript', 'Mobile-first PWA'],
     image: '/projects/phone-number-manager.webp',
     demo: 'https://phone-number-manager-ulow.onrender.com',
-    repo: '',
-    status: 'in development'
+    repo: ''
   },
   {
     ext: '.py',
