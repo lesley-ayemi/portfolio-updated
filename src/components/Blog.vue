@@ -1,12 +1,10 @@
 <script setup>
 // Home-page teaser: the newest few posts, with the full archive on /blog/.
-// Data comes from scripts/fetch-medium.mjs, which runs on every build.
-import feed from '../data/posts.json'
+import { posts } from '../posts.js'
 import PostCard from './PostCard.vue'
 
 const SHOWN = 3
 
-const posts = feed.posts ?? []
 const latest = posts.slice(0, SHOWN)
 const buttonLabel = posts.length > SHOWN ? `all ${posts.length} posts` : 'all posts'
 </script>

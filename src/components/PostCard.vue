@@ -1,7 +1,15 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   post: { type: Object, required: true }
 })
+
+// Posts hosted here are ordinary same-tab links; Medium ones leave the site.
+const external = computed(() => props.post.source === 'medium')
+const linkAttrs = computed(() =>
+  external.value ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+)
 
 const formatDate = (iso) => {
   if (!iso) return ''
@@ -20,10 +28,11 @@ const formatDate = (iso) => {
       <time class="meta" :datetime="post.published">{{ formatDate(post.published) }}</time>
       <span class="meta sep">//</span>
       <span class="meta">{{ post.readingMinutes }} min read</span>
+      <span v-if="external" class="meta where">medium</span>
     </div>
 
     <h3>
-      <a :href="post.url" target="_blank" rel="noopener noreferrer">{{ post.title }}</a>
+      <a :href="post.url" v-bind="linkAttrs">{{ post.title }}</a>
     </h3>
 
     <p class="excerpt">{{ post.excerpt }}</p>
@@ -33,8 +42,8 @@ const formatDate = (iso) => {
     </div>
 
     <div class="links">
-      <a :href="post.url" target="_blank" rel="noopener noreferrer" class="btn btn-ghost small">
-        read on medium
+      <a :href="post.url" v-bind="linkAttrs" class="btn btn-ghost small">
+        {{ external ? 'read on medium' : 'read post' }}
       </a>
     </div>
   </article>
@@ -68,6 +77,13 @@ const formatDate = (iso) => {
   color: var(--muted);
 }
 .meta.sep { opacity: 0.6; }
+.meta.where {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+}
 
 h3 {
   font-size: 1.22rem;

@@ -2,10 +2,8 @@
 import NavBar from './components/NavBar.vue'
 import FooterBar from './components/FooterBar.vue'
 import PostCard from './components/PostCard.vue'
-import feed from './data/posts.json'
+import { posts, mediumProfile as profile } from './posts.js'
 
-const posts = feed.posts ?? []
-const profile = feed.profile
 const count = `${posts.length} post${posts.length === 1 ? '' : 's'}`
 </script>
 
