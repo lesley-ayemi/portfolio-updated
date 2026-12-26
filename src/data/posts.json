@@ -1,0 +1,20 @@
+{
+  "profile": "https://medium.com/@leeayemi",
+  "fetchedAt": "2026-12-26T07:54:59.681Z",
+  "posts": [
+    {
+      "title": "What Building Payment Systems Taught Me About Making AI Safe for Lawyers",
+      "url": "https://medium.com/@leeayemi/what-building-payment-systems-taught-me-about-making-ai-safe-for-lawyers-dadbbeb202e8",
+      "published": "2026-12-02T19:35:15.000Z",
+      "readingMinutes": 12,
+      "words": 2593,
+      "tags": [
+        "legaltech",
+        "artificial-intelligence",
+        "software-engineering",
+        "python"
+      ],
+      "excerpt": "I didn’t come to legal tech from law. I came from payments. At Seed Credit, I worked on systems that moved real money. There was an unwritten rule on that team: if you couldn’t point to the transaction behind a figure, the figure…"
+    }
+  ]
+}
