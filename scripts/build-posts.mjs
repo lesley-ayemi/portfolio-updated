@@ -56,6 +56,7 @@ function pageHtml({ title, excerpt, slug }) {
     <title>${escapeHtml(title)} — lesley ayemi</title>
     <meta name="description" content="${escapeHtml(excerpt)}" />
     <link rel="canonical" href="${SITE}/blog/${slug}/" />
+    <link rel="icon" type="image/svg+xml" href="/icons/la-accent.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
