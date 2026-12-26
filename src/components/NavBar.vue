@@ -5,14 +5,18 @@ import { useTheme } from '../composables/useTheme.js'
 const { theme, toggleTheme } = useTheme()
 const open = ref(false)
 
+// Root-relative rather than bare hashes: the same nav renders on /blog/,
+// where "#about" would only change that page's hash and go nowhere.
 const links = [
-  { href: '#about', label: 'about' },
-  { href: '#skills', label: 'skills' },
-  { href: '#experience', label: 'experience' },
-  { href: '#projects', label: 'projects' },
-  { href: '#blog', label: 'blog' },
-  { href: '#contact', label: 'contact' }
+  { href: '/#about', label: 'about' },
+  { href: '/#skills', label: 'skills' },
+  { href: '/#experience', label: 'experience' },
+  { href: '/#projects', label: 'projects' },
+  { href: '/blog/', label: 'blog' },
+  { href: '/#contact', label: 'contact' }
 ]
+
+const onBlogPage = window.location.pathname.startsWith('/blog')
 
 function closeMenu() { open.value = false }
 </script>
@@ -20,12 +24,19 @@ function closeMenu() { open.value = false }
 <template>
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#top" class="logo">
+      <a href="/#top" class="logo">
         <span class="logo-bracket">&lt;</span>lesley.ayemi<span class="logo-bracket">/&gt;</span>
       </a>
 
       <nav class="links" :class="{ open }">
-        <a v-for="link in links" :key="link.href" :href="link.href" @click="closeMenu">
+        <a
+          v-for="link in links"
+          :key="link.href"
+          :href="link.href"
+          :class="{ current: onBlogPage && link.href === '/blog/' }"
+          :aria-current="onBlogPage && link.href === '/blog/' ? 'page' : undefined"
+          @click="closeMenu"
+        >
           <span class="dot">$</span>{{ link.label }}
         </a>
       </nav>
@@ -87,6 +98,7 @@ function closeMenu() { open.value = false }
   transition: color 0.15s ease;
 }
 .links a:hover { color: var(--text); }
+.links a.current { color: var(--text); }
 .links .dot { color: var(--success); margin-right: 2px; }
 
 .actions { display: flex; align-items: center; gap: 8px; }
